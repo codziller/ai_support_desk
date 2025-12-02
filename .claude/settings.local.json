@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rails new:*)",
+      "Bash(ruby --version:*)",
+      "Bash(rails --version:*)",
+      "Bash(bin/rails db:create:*)",
+      "Bash(psql:*)",
+      "Bash(net start:*)",
+      "Bash(sc query:*)",
+      "Bash(findstr:*)",
+      "Bash(bin/rails g:*)",
+      "Bash(bundle add:*)",
+      "Bash(bundle install:*)",
+      "Bash(dir \"C:\\Program Files\\PostgreSQL\\17\\data\\pg_hba.conf\")",
+      "Bash(net stop:*)",
+      "Bash(bin/rails db:migrate:*)",
+      "Bash(bin/rails db:seed:*)",
+      "Bash(bin/rails server:*)",
+      "Bash(timeout /t 3)",
+      "Bash(bin/rails routes:*)",
+      "Bash(timeout:*)",
+      "Bash(bin/rails tailwindcss:install:*)",
+      "Bash(del tmppidsserver.pid)",
+      "Bash(taskkill /F /PID 11508)",
+      "Bash(kill:*)",
+      "Bash(netstat:*)",
+      "Bash(powershell -Command \"Stop-Process -Id 11508 -Force\")",
+      "Bash(bundle exec rails server:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

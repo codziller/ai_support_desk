@@ -1,0 +1,50 @@
+<%
+  # Button component with variants
+  # Usage: <%= render "shared/button", text: "Click me", href: some_path, variant: "primary" %>
+  # Usage: <%= render "shared/button", text: "Submit", type: "submit", variant: "primary" %>
+
+  variant ||= "primary"
+  size ||= "md"
+  full_width ||= false
+  type ||= "button"
+
+  base_classes = "inline-flex items-center justify-center font-medium rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
+
+  variant_classes = case variant
+  when "primary"
+    "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500"
+  when "secondary"
+    "bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500"
+  when "danger"
+    "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500"
+  when "success"
+    "bg-green-600 text-white hover:bg-green-700 focus:ring-green-500"
+  when "outline"
+    "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500"
+  else
+    "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500"
+  end
+
+  size_classes = case size
+  when "sm"
+    "px-3 py-1.5 text-sm"
+  when "md"
+    "px-4 py-2 text-base"
+  when "lg"
+    "px-6 py-3 text-lg"
+  else
+    "px-4 py-2 text-base"
+  end
+
+  width_class = full_width ? "w-full" : ""
+
+  all_classes = "#{base_classes} #{variant_classes} #{size_classes} #{width_class} #{local_assigns[:class]}"
+%>
+
+<% if defined?(href) && href %>
+  <%= link_to text, href, class: all_classes, data: local_assigns[:data] %>
+<% else %>
+  <button type="<%= type %>" class="<%= all_classes %>" <%= "data-turbo-confirm='#{local_assigns[:confirm]}'" if local_assigns[:confirm] %>>
+    <%= text %>
+  </button>
+<% end %>

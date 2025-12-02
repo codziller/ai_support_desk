@@ -1,0 +1,49 @@
+<%
+  # Input component for forms
+  # Usage: <%= render "shared/input", form: f, field: :email, label: "Email Address", type: "email" %>
+
+  type ||= "text"
+  required ||= false
+  placeholder ||= ""
+  hint ||= nil
+
+  label_classes = "block text-sm font-medium text-gray-700 mb-1"
+  input_classes = "w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+  hint_classes = "mt-1 text-sm text-gray-500"
+  error_classes = "mt-1 text-sm text-red-600"
+
+  input_classes += " #{local_assigns[:class]}" if local_assigns[:class]
+%>
+
+<div class="mb-4">
+  <%= form.label field, label, class: label_classes %>
+
+  <% if type == "textarea" %>
+    <%= form.text_area field,
+        class: input_classes,
+        placeholder: placeholder,
+        required: required,
+        rows: local_assigns[:rows] || 4 %>
+  <% elsif type == "select" %>
+    <%= form.select field,
+        options,
+        { include_blank: local_assigns[:include_blank] || "Select #{label.downcase}" },
+        class: input_classes,
+        required: required %>
+  <% else %>
+    <%= form.send("#{type}_field", field,
+        class: input_classes,
+        placeholder: placeholder,
+        required: required) %>
+  <% end %>
+
+  <% if hint %>
+    <p class="<%= hint_classes %>"><%= hint %></p>
+  <% end %>
+
+  <% if form.object.errors[field].any? %>
+    <p class="<%= error_classes %>">
+      <%= form.object.errors[field].first %>
+    </p>
+  <% end %>
+</div>

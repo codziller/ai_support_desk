@@ -1,0 +1,38 @@
+<header class="bg-white border-b border-gray-200 shadow-sm">
+  <nav class="container mx-auto px-4 py-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo and App Name -->
+      <div class="flex items-center space-x-3">
+        <%= link_to root_path, class: "flex items-center space-x-3 hover:opacity-80 transition" do %>
+          <%= render "shared/logo", size: "md" %>
+          <span class="text-xl font-bold text-gray-900">AI Support Desk</span>
+        <% end %>
+      </div>
+
+      <!-- Navigation and User Menu -->
+      <div class="flex items-center space-x-4">
+        <% if current_user %>
+          <!-- Logged in navigation -->
+          <div class="flex items-center space-x-6">
+            <%= link_to "Tickets", tickets_path, class: "text-gray-700 hover:text-blue-600 font-medium transition" %>
+
+            <!-- User info and logout -->
+            <div class="flex items-center space-x-3 pl-6 border-l border-gray-200">
+              <div class="text-right">
+                <p class="text-sm font-medium text-gray-900"><%= current_user.name %></p>
+                <p class="text-xs text-gray-500"><%= current_workspace&.name %></p>
+              </div>
+              <%= button_to "Logout", logout_path, method: :delete,
+                  class: "text-sm text-gray-600 hover:text-red-600 font-medium transition",
+                  form: { class: "inline" } %>
+            </div>
+          </div>
+        <% else %>
+          <!-- Not logged in -->
+          <%= link_to "Login", new_session_path,
+              class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-medium" %>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+</header>
